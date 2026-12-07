@@ -1574,6 +1574,16 @@
  "MultiSpeakerVoiceConfig": [
   "speakerVoiceConfigs"
  ],
+ "OmniHyperParameters": [
+  "adapterSize",
+  "epochCount",
+  "learningRateMultiplier",
+  "tuningTask"
+ ],
+ "OmniLoraTuningSpec": [
+  "hyperParameters",
+  "trainingDatasetUri"
+ ],
  "OutputConfig": [
   "gcsDestination"
  ],
@@ -2004,6 +2014,7 @@
  "SpeechConfig": [
   "languageCode",
   "multiSpeakerVoiceConfig",
+  "textNormalization",
   "voiceConfig"
  ],
  "SpeechMetadata": [
@@ -2138,6 +2149,7 @@
  "ToolCall": [
   "args",
   "id",
+  "toolName",
   "toolType"
  ],
  "ToolCodeExecution": [],
@@ -2222,6 +2234,7 @@
   "gcsMetricsUri",
   "labels",
   "name",
+  "omniLoraTuningSpec",
   "outputUri",
   "partnerModelTuningSpec",
   "pipelineJob",
