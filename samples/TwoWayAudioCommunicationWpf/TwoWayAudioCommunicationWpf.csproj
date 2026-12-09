@@ -12,6 +12,7 @@
 
     <ItemGroup>
       <PackageReference Include="MdXaml.Full" Version="1.27.0" />
+      <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.11.1" />
       <PackageReference Include="NAudio" Version="3.3.0" />
       <PackageReference Include="PvRecorder" Version="1.2.13" />
       <PackageReference Include="WPF-UI" Version="4.3.0" />
