@@ -45,7 +45,9 @@
         <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.11.0" />
     </ItemGroup>
     <ItemGroup Condition="'$(TargetFramework)' != 'net8.0' and '$(TargetFramework)' != 'net9.0'">
-        <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.1.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
     </ItemGroup>
 
 </Project>

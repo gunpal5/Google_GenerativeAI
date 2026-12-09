@@ -35,12 +35,12 @@
     </ItemGroup>
     <ItemGroup>
       <PackageReference Include="CSharpToJsonSchema" Version="3.10.6" />
-      <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+      <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
       <PackageReference Update="DotNet.ReproducibleBuilds" Version="2.0.5">
         <PrivateAssets>all</PrivateAssets>
         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
-      <PackageReference Include="ModelContextProtocol.Core" Version="2.4.0" />
+      <PackageReference Include="ModelContextProtocol.Core" Version="2.4.1" />
       <!-- Pin transitive dependency to a patched version (CVE: .NET Denial of Service, <= 9.0.13) -->
     </ItemGroup>
 
@@ -50,6 +50,9 @@
     </ItemGroup>
     <ItemGroup Condition="'$(TargetFramework)' != 'net8.0' and '$(TargetFramework)' != 'net9.0'">
         <PackageReference Include="Microsoft.Bcl.Memory" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.1.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
     </ItemGroup>
 
 </Project>
