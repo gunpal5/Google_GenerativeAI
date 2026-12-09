@@ -18,3 +18,16 @@ updates:
       # Pinned for the net6.0/net7.0 targets: 4.x and later need System.Text.Json 11, but those targets stay on
       # System.Text.Json 8.0.5 (NU1605 downgrade error otherwise).
       - dependency-name: JsonSchema.Net.Generation
+      # These packages use a different major version per target framework (conditional ItemGroups: 11.x for
+      # net10+/netstandard2.0/net462, 10.x for net8/net9, 9.x for net6/net7; see AGENTS.md). Dependabot can't tell
+      # the ItemGroups apart and would move every one to the newest major, which breaks net8/net9 (System.Text.Json
+      # MissingMethodException) and causes NU1605 downgrades. Patch and minor updates within each line still come
+      # through; move to a new major by hand.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Bcl.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Text.Json"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Drawing.Common"
+        update-types: ["version-update:semver-major"]

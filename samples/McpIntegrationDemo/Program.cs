@@ -1,6 +1,6 @@
 using GenerativeAI;
 using GenerativeAI.Tools.Mcp;
-using ModelContextProtocol.Transports;
+using ModelContextProtocol.Client;
 
 namespace McpIntegrationDemo;
 
