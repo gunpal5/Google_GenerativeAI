@@ -26,6 +26,12 @@ public class ToolCall
     /// </summary>
     [JsonPropertyName("args")]
     public JsonNode? Args { get; set; }
+
+    /// <summary>
+    /// The name of the tool that was called. Not supported on Vertex AI.
+    /// </summary>
+    [JsonPropertyName("toolName")]
+    public string? ToolName { get; set; }
 }
 
 /// <summary>

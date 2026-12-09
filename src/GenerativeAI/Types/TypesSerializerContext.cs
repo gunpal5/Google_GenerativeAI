@@ -481,6 +481,8 @@ namespace GenerativeAI.Types;
 [JsonSerializable(typeof(SpreadsheetMetadata))]
 [JsonSerializable(typeof(SpreadsheetMetadataContentLayer))]
 [JsonSerializable(typeof(VideoMetadataContentLayer))]
+[JsonSerializable(typeof(OmniHyperParameters))]
+[JsonSerializable(typeof(OmniLoraTuningSpec))]
 
 [JsonSourceGenerationOptions(WriteIndented = true, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, UseStringEnumConverter = true)]
 

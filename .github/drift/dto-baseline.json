@@ -1,7 +1,7 @@
 {
  "counts": {
-  "python_classes": 468,
-  "python_enums": 84
+  "python_classes": 470,
+  "python_enums": 85
  },
  "missing_classes": [
   "AggregationOutput",
@@ -232,9 +232,10 @@
   "SegmentMode",
   "ServiceTier",
   "SubjectReferenceType",
+  "TextNormalization",
   "TuningTask",
   "Type"
  ],
  "missing_fields": {},
- "python_genai": "3.6.1"
+ "python_genai": "3.7.0"
 }

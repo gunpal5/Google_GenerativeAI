@@ -238,4 +238,10 @@ public class TuningJob
     [JsonIgnore]
     public bool IsCompleted => State is JobState.JOB_STATE_SUCCEEDED or JobState.JOB_STATE_PARTIALLY_SUCCEEDED
         or JobState.JOB_STATE_FAILED or JobState.JOB_STATE_CANCELLED or JobState.JOB_STATE_EXPIRED;
+
+    /// <summary>
+    /// The specification for Omni LoRA tuning of this job. Vertex AI only.
+    /// </summary>
+    [JsonPropertyName("omniLoraTuningSpec")]
+    public OmniLoraTuningSpec? OmniLoraTuningSpec { get; set; }
 }
