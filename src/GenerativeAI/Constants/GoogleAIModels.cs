@@ -96,6 +96,17 @@ public static class GoogleAIModels
     #region Live, speech and TTS
 
     /// <summary>
+    /// Gemini 4 Live model name for the Live API (<c>bidiGenerateContent</c> only, supports thinking).
+    /// </summary>
+    public const string Gemini4Live = "models/gemini-4-live";
+
+    /// <summary>
+    /// Gemini 4 Live Translate model name for real-time speech translation through the Live API
+    /// (<c>bidiGenerateContent</c> only).
+    /// </summary>
+    public const string Gemini4LiveTranslate = "models/gemini-4-live-translate";
+
+    /// <summary>
     /// Gemini 3.8 Live model name for the Live API (GA).
     /// </summary>
     public const string Gemini38Live = "models/gemini-3.8-live";
@@ -154,6 +165,11 @@ public static class GoogleAIModels
     #endregion
 
     #region Image generation
+
+    /// <summary>
+    /// Gemini Nano Banana 3 image generation and editing model name.
+    /// </summary>
+    public const string GeminiNanoBanana3 = "models/gemini-nano-banana-3";
 
     /// <summary>
     /// Gemini Nano Banana 2.1 image generation and editing model name (GA).

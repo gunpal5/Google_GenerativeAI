@@ -60,4 +60,11 @@ public class LiveClientRealtimeInput
     /// </summary>
     [JsonPropertyName("activityEnd")]
     public ActivityEnd? ActivityEnd { get; set; }
+
+    /// <summary>
+    /// Optional. The media resolution to use for this input. If not specified, the setup's
+    /// <see cref="GenerationConfig.MediaResolution"/> is used, or a default if the setup doesn't set one.
+    /// </summary>
+    [JsonPropertyName("mediaResolution")]
+    public PartMediaResolution? MediaResolution { get; set; }
 }

@@ -156,6 +156,12 @@ public class Part
     /// </summary>
     [JsonPropertyName("spreadsheetMetadata")]
     public SpreadsheetMetadata? SpreadsheetMetadata { get; set; }
+
+    /// <summary>
+    /// Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+    /// </summary>
+    [JsonPropertyName("imageMetadata")]
+    public ImageMetadata? ImageMetadata { get; set; }
 }
 
 /// <summary>

@@ -460,6 +460,18 @@ public class ManualRoutingMode
       /// </summary>
       [JsonPropertyName("outputCompressionQuality")]
       public int? OutputCompressionQuality { get; set; }
+
+      /// <summary>
+      /// Optional. Background transparency mode for generated images.
+      /// </summary>
+      [JsonPropertyName("background")]
+      public Background? Background { get; set; }
+
+      /// <summary>
+      /// Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
+      /// </summary>
+      [JsonPropertyName("task")]
+      public ImageTask? Task { get; set; }
   }
 
   /// <summary>

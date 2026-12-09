@@ -1,12 +1,19 @@
 {
- "revision": "20261123",
+ "revision": "20261209",
  "schemas": {
+  "ActivityEnd": [],
+  "ActivityStart": [],
   "AsyncBatchEmbedContentRequest": [
    "batch"
   ],
   "AttributionSourceId": [
    "groundingPassage",
    "semanticRetrieverChunk"
+  ],
+  "AudioChunk": [
+   "data",
+   "mimeType",
+   "sourceMetadata"
   ],
   "AudioMetadata": [
    "endOffset",
@@ -19,6 +26,7 @@
    "sampleRate"
   ],
   "AudioTranscription": [
+   "languageCode",
    "speakerLabel",
    "text",
    "words"
@@ -72,6 +80,54 @@
    "requestCount",
    "successfulRequestCount"
   ],
+  "BidiGenerateContentClientContent": [
+   "turnComplete",
+   "turns"
+  ],
+  "BidiGenerateContentClientMessage": [
+   "clientContent",
+   "contextUpdate",
+   "realtimeInput",
+   "setup",
+   "toolResponse"
+  ],
+  "BidiGenerateContentContextUpdate": [
+   "systemInstruction",
+   "tools"
+  ],
+  "BidiGenerateContentRealtimeInput": [
+   "activityEnd",
+   "activityStart",
+   "audio",
+   "audioStreamEnd",
+   "mediaChunks",
+   "mediaResolution",
+   "text",
+   "video"
+  ],
+  "BidiGenerateContentServerContent": [
+   "generationComplete",
+   "groundingMetadata",
+   "inputTranscription",
+   "interactionStatus",
+   "interimInputTranscription",
+   "interrupted",
+   "modelTurn",
+   "outputTranscription",
+   "turnComplete",
+   "urlContextMetadata",
+   "waitingForInput"
+  ],
+  "BidiGenerateContentServerMessage": [
+   "goAway",
+   "serverContent",
+   "sessionResumptionUpdate",
+   "setupComplete",
+   "toolCall",
+   "toolCallCancellation",
+   "usageMetadata",
+   "voiceActivity"
+  ],
   "BidiGenerateContentSetup": [
    "contextWindowCompression",
    "generationConfig",
@@ -86,6 +142,62 @@
    "systemInstruction",
    "tools"
   ],
+  "BidiGenerateContentSetupComplete": [],
+  "BidiGenerateContentToolCall": [
+   "functionCalls"
+  ],
+  "BidiGenerateContentToolCallCancellation": [
+   "ids"
+  ],
+  "BidiGenerateContentToolResponse": [
+   "functionResponses"
+  ],
+  "BidiGenerateContentTranscription": [
+   "endOffset",
+   "languageCode",
+   "startOffset",
+   "text"
+  ],
+  "BidiGenerateMusicClientContent": [
+   "weightedPrompts"
+  ],
+  "BidiGenerateMusicClientMessage": [
+   "clientContent",
+   "musicGenerationConfig",
+   "playbackControl",
+   "setup"
+  ],
+  "BidiGenerateMusicFilteredPrompt": [
+   "filteredReason",
+   "text"
+  ],
+  "BidiGenerateMusicGenerationConfig": [
+   "bpm",
+   "brightness",
+   "density",
+   "guidance",
+   "musicGenerationMode",
+   "muteBass",
+   "muteDrums",
+   "onlyBassAndDrums",
+   "scale",
+   "seed",
+   "temperature",
+   "topK"
+  ],
+  "BidiGenerateMusicServerContent": [
+   "audioChunks"
+  ],
+  "BidiGenerateMusicServerMessage": [
+   "filteredPrompt",
+   "serverContent",
+   "setupComplete",
+   "warning"
+  ],
+  "BidiGenerateMusicSetup": [
+   "model"
+  ],
+  "BidiGenerateMusicSetupComplete": [],
   "Blob": [
    "data",
    "displayName",
@@ -204,12 +316,6 @@
    "displayName",
    "name",
    "updateTime"
-  ],
-  "CountMessageTokensRequest": [
-   "prompt"
-  ],
-  "CountMessageTokensResponse": [
-   "tokenCount"
   ],
   "CountTextTokensRequest": [
    "prompt"
@@ -404,10 +510,6 @@
   "EnvironmentNetworkEgressAllowlist": [
    "allowlist"
   ],
-  "Example": [
-   "input",
-   "output"
-  ],
   "ExecutableCode": [
    "code",
    "id",
@@ -560,6 +662,7 @@
    "responsesFile"
   ],
   "GenerateContentRequest": [
+   "cacheControl",
    "cachedContent",
    "contents",
    "continuationToken",
@@ -580,18 +683,6 @@
    "promptFeedback",
    "responseId",
    "usageMetadata"
-  ],
-  "GenerateMessageRequest": [
-   "candidateCount",
-   "prompt",
-   "temperature",
-   "topK",
-   "topP"
-  ],
-  "GenerateMessageResponse": [
-   "candidates",
-   "filters",
-   "messages"
   ],
   "GenerateTextRequest": [
    "candidateCount",
@@ -644,6 +735,9 @@
   "GetEnvironmentFilesResponse": [
    "files",
    "next_page_token"
+  ],
+  "GoAway": [
+   "timeLeft"
   ],
   "GoogleAiGenerativelanguageV1betaGroundingSupport": [
    "confidenceScores",
@@ -728,7 +822,12 @@
   ],
   "ImageConfig": [
    "aspectRatio",
-   "imageSize"
+   "background",
+   "imageSize",
+   "task"
+  ],
+  "ImageMetadata": [
+   "referenceType"
   ],
   "ImageResponseFormat": [
    "aspectRatio",
@@ -841,6 +940,18 @@
    "nextPageToken",
    "tunedModels"
   ],
+  "LiveUsageMetadata": [
+   "cacheTokensDetails",
+   "cachedContentTokenCount",
+   "promptTokenCount",
+   "promptTokensDetails",
+   "responseTokenCount",
+   "responseTokensDetails",
+   "thoughtsTokenCount",
+   "toolUsePromptTokenCount",
+   "toolUsePromptTokensDetails",
+   "totalTokenCount"
+  ],
   "LogprobsResult": [
    "chosenCandidates",
    "logProbabilitySum",
@@ -862,15 +973,8 @@
    "name",
    "streamableHttpTransport"
   ],
-  "Message": [
-   "author",
-   "citationMetadata",
-   "content"
-  ],
-  "MessagePrompt": [
-   "context",
-   "examples",
-   "messages"
+  "MediaResolution": [
+   "level"
   ],
   "MetadataFilter": [
    "conditions",
@@ -924,6 +1028,7 @@
    "fileData",
    "functionCall",
    "functionResponse",
+   "imageMetadata",
    "inlineData",
    "mediaProcessing",
    "mediaResolution",
@@ -981,6 +1086,9 @@
   ],
   "RegisterFilesResponse": [
    "files"
+  ],
+  "RequestCacheControl": [
+   "mode"
   ],
   "ResponseFormatConfig": [
    "audio",
@@ -1067,6 +1175,10 @@
   "SessionResumptionConfig": [
    "handle"
   ],
+  "SessionResumptionUpdate": [
+   "newHandle",
+   "resumable"
+  ],
   "SlidingWindow": [
    "targetTokens"
   ],
@@ -1076,6 +1188,10 @@
    "source",
    "target",
    "type"
+  ],
+  "SourceMetadata": [
+   "clientContent",
+   "musicGenerationConfig"
   ],
   "SpeakerVoiceConfig": [
    "speaker",
@@ -1154,6 +1270,9 @@
    "id",
    "response",
    "toolType"
+  ],
+  "Tools": [
+   "tools"
   ],
   "TopCandidates": [
    "candidates"
@@ -1264,6 +1383,10 @@
    "fps",
    "startOffset"
   ],
+  "VoiceActivity": [
+   "audioOffset",
+   "type"
+  ],
   "VoiceConfig": [
    "prebuiltVoiceConfig",
    "voice"
@@ -1273,6 +1396,10 @@
    "uri"
   ],
   "WebSearch": [],
+  "WeightedPrompt": [
+   "text",
+   "weight"
+  ],
   "WhiteSpaceConfig": [
    "maxOverlapTokens",
    "maxTokensPerChunk"

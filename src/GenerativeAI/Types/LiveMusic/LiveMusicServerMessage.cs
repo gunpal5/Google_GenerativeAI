@@ -25,4 +25,10 @@ public class LiveMusicServerMessage
     /// </summary>
     [JsonPropertyName("filteredPrompt")]
     public LiveMusicFilteredPrompt? FilteredPrompt { get; set; }
+
+    /// <summary>
+    /// Output only. A warning message from the server. Warnings don't terminate the stream.
+    /// </summary>
+    [JsonPropertyName("warning")]
+    public string? Warning { get; set; }
 }

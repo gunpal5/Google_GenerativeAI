@@ -483,6 +483,12 @@ namespace GenerativeAI.Types;
 [JsonSerializable(typeof(VideoMetadataContentLayer))]
 [JsonSerializable(typeof(OmniHyperParameters))]
 [JsonSerializable(typeof(OmniLoraTuningSpec))]
+[JsonSerializable(typeof(Background))]
+[JsonSerializable(typeof(ImageMetadata))]
+[JsonSerializable(typeof(ImageReferenceType))]
+[JsonSerializable(typeof(ImageTask))]
+[JsonSerializable(typeof(RequestCacheControl))]
+[JsonSerializable(typeof(RequestCacheControlMode))]
 
 [JsonSourceGenerationOptions(WriteIndented = true, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, UseStringEnumConverter = true)]
 

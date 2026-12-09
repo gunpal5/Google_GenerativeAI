@@ -835,6 +835,7 @@
   "candidatesTokensDetails",
   "promptTokenCount",
   "promptTokensDetails",
+  "serviceTier",
   "thoughtsTokenCount",
   "toolUsePromptTokenCount",
   "toolUsePromptTokensDetails",
@@ -1136,16 +1137,21 @@
  ],
  "ImageConfig": [
   "aspectRatio",
+  "background",
   "imageOutputOptions",
   "imageSize",
   "outputCompressionQuality",
   "outputMimeType",
   "personGeneration",
-  "prominentPeople"
+  "prominentPeople",
+  "task"
  ],
  "ImageConfigImageOutputOptions": [
   "compressionQuality",
   "mimeType"
+ ],
+ "ImageMetadata": [
+  "referenceType"
  ],
  "ImageResponseFormat": [
   "aspectRatio",
@@ -1611,6 +1617,7 @@
   "fileData",
   "functionCall",
   "functionResponse",
+  "imageMetadata",
   "inlineData",
   "mediaProcessing",
   "mediaResolution",

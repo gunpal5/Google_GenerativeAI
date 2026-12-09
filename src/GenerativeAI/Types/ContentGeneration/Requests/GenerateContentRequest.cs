@@ -150,4 +150,12 @@ public class GenerateContentRequest:IContentsRequest
     /// </summary>
     [JsonPropertyName("outputConfig")]
     public GenerationOutputConfig? OutputConfig { get; set; }
+
+    /// <summary>
+    /// Optional. Request-level prefix caching controls. When omitted, the project or platform default applies.
+    /// Cannot be combined with <see cref="CachedContent"/> unless <see cref="RequestCacheControl.Mode"/> is
+    /// <see cref="RequestCacheControlMode.OFF"/> (the API returns <c>INVALID_ARGUMENT</c>).
+    /// </summary>
+    [JsonPropertyName("cacheControl")]
+    public RequestCacheControl? CacheControl { get; set; }
 }

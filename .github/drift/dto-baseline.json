@@ -1,7 +1,7 @@
 {
  "counts": {
-  "python_classes": 470,
-  "python_enums": 85
+  "python_classes": 471,
+  "python_enums": 88
  },
  "missing_classes": [
   "AggregationOutput",
@@ -237,5 +237,5 @@
   "Type"
  ],
  "missing_fields": {},
- "python_genai": "3.7.0"
+ "python_genai": "3.8.0"
 }
