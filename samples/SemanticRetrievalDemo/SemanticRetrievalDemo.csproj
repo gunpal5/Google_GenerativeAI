@@ -10,8 +10,8 @@
     <ItemGroup>
       <PackageReference Include="Bogus" Version="35.6.5" />
       <PackageReference Include="DocumentChunker" Version="1.0.0" />
-      <PackageReference Include="Google_GenerativeAI" Version="4.1.0" />
-      <PackageReference Include="Google_GenerativeAI.Auth" Version="4.1.0" />
+      <PackageReference Include="Google_GenerativeAI" Version="4.2.0" />
+      <PackageReference Include="Google_GenerativeAI.Auth" Version="4.2.0" />
       <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
       <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
     </ItemGroup>
