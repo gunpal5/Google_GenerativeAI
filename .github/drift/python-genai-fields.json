@@ -775,6 +775,7 @@
   "audioTranscriptionConfig",
   "automaticContinuation",
   "automaticFunctionCalling",
+  "cacheControl",
   "cachedContent",
   "candidateCount",
   "continuationToken",
@@ -1882,6 +1883,9 @@
   "mimeType",
   "voiceConsentSignature",
   "voiceSampleAudio"
+ ],
+ "RequestCacheControl": [
+  "mode"
  ],
  "ResponseFormat": [
   "audio",
