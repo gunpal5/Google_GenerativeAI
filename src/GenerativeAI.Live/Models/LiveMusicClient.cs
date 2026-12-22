@@ -23,6 +23,7 @@ namespace GenerativeAI.Live;
 /// while playing to steer the music. Live Music is only available on the Gemini API (not Vertex AI).
 /// </remarks>
 /// <seealso href="https://ai.google.dev/gemini-api/docs/music-generation">See Official API Documentation</seealso>
+[Obsolete("Google ended live music generation (Lyria RealTime), so connecting no longer works. Use GoogleAIModels.Music.Lyria4 or Lyria35 for music generation.", false)]
 public class LiveMusicClient : IDisposable
 {
     #region Constants

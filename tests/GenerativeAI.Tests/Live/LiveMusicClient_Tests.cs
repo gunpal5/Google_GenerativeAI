@@ -11,6 +11,7 @@ namespace GenerativeAI.Tests.Live;
 /// <summary>
 /// Offline unit tests for <see cref="LiveMusicClient"/> using an injected in-memory WebSocket.
 /// </summary>
+[Obsolete("Covers the obsolete LiveMusicClient.")]
 public class LiveMusicClient_Tests
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(10);

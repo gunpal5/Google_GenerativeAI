@@ -9,13 +9,14 @@ namespace GenerativeAI.Tests.LiveTests;
 /// Live test for Lyria RealTime music generation (<see cref="LiveMusicClient"/>). Skipped unless GOOGLE_API_KEY or
 /// GEMINI_API_KEY is set. Stops as soon as the first audio chunk arrives.
 /// </summary>
+[Obsolete("Covers the obsolete LiveMusicClient.")]
 public class LiveMusic_LiveTests : TestBase
 {
     public LiveMusic_LiveTests(ITestOutputHelper helper) : base(helper)
     {
     }
 
-    [Fact]
+    [Fact(Skip = "Google ended live music generation (Lyria RealTime).")]
     public async Task Connect_Prompt_Play_ReceivesAudio_Stop()
     {
         var platform = LiveTestHelpers.RequireGeminiPlatform();

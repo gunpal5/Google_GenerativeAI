@@ -21,6 +21,16 @@ public static class GoogleAIModels
     #region Gemini 4
 
     /// <summary>
+    /// Gemini Helium model name.
+    /// </summary>
+    public const string GeminiHelium = "models/gemini-helium";
+
+    /// <summary>
+    /// Gemini 4 Helium model name.
+    /// </summary>
+    public const string Gemini4Helium = "models/gemini-4-helium";
+
+    /// <summary>
     /// Gemini 4 Neon model name.
     /// </summary>
     public const string Gemini4Neon = "models/gemini-4-neon";
@@ -94,6 +104,26 @@ public static class GoogleAIModels
     #endregion
 
     #region Live, speech and TTS
+
+    /// <summary>
+    /// Gemini Live 1 model name.
+    /// </summary>
+    public const string GeminiLive1 = "models/gemini-live-1";
+
+    /// <summary>
+    /// Gemini Live Duplex 1 model name.
+    /// </summary>
+    public const string GeminiLiveDuplex1 = "models/gemini-live-duplex-1";
+
+    /// <summary>
+    /// Gemini Transcribe 1 model name for speech-to-text of pre-recorded audio.
+    /// </summary>
+    public const string GeminiTranscribe1 = "models/gemini-transcribe-1";
+
+    /// <summary>
+    /// Gemini Transcribe Live 1 model name.
+    /// </summary>
+    public const string GeminiTranscribeLive1 = "models/gemini-transcribe-live-1";
 
     /// <summary>
     /// Gemini 4 Live model name for the Live API (<c>bidiGenerateContent</c> only, supports thinking).
@@ -224,6 +254,11 @@ public static class GoogleAIModels
     /// Gemini Decision 1 model name, used by the Decisions API.
     /// </summary>
     public const string GeminiDecision1 = "models/gemini-decision-1";
+
+    /// <summary>
+    /// Gemini Decision 2 model name, used by the Decisions API.
+    /// </summary>
+    public const string GeminiDecision2 = "models/gemini-decision-2";
 
     #endregion
 
@@ -393,6 +428,11 @@ public static class GoogleAIModels
     public static class Music
     {
         /// <summary>
+        /// Lyria 4 music generation model.
+        /// </summary>
+        public const string Lyria4 = "models/lyria-4";
+
+        /// <summary>
         /// Lyria 3.5 music generation model (stable).
         /// </summary>
         public const string Lyria35 = "models/lyria-3.5";
@@ -410,6 +450,7 @@ public static class GoogleAIModels
         /// <summary>
         /// Lyria RealTime experimental model for streaming music generation (Live Music API).
         /// </summary>
+        [Obsolete("No longer served: Google ended live music generation. Use Lyria4 or Lyria35.", false)]
         public const string LyriaRealtimeExp = "models/lyria-realtime-exp";
     }
 

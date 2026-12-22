@@ -310,4 +310,7 @@ public static class DecisionModels
 {
     /// <summary>The Gemini decision model.</summary>
     public const string GeminiDecision1 = "gemini-decision-1";
+
+    /// <summary>Gemini Decision 2.</summary>
+    public const string GeminiDecision2 = "gemini-decision-2";
 }
