@@ -31,3 +31,7 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "System.Drawing.Common"
         update-types: ["version-update:semver-major"]
+      # ModelContextProtocol 2.5.0 dropped net8.0/net9.0, so those targets stay on 2.4.x and the others use 2.5.x
+      # (conditional ItemGroups in GenerativeAI.Tools.csproj, issue #157). Update it by hand.
+      - dependency-name: "ModelContextProtocol*"
+        versions: [">=2.5.0"]

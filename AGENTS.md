@@ -28,7 +28,8 @@ dotnet build Google_GenerativeAI.sln
 - The build must stay at **0 warnings**. Analyzer warnings (CA*) count; fix them rather than suppressing them.
 - **Package versions differ per target framework.** `Microsoft.Extensions.*` and `Microsoft.Extensions.AI.Abstractions`
   11.x only support net10+, netstandard2.0 and net462, so the `.csproj` files use conditional `ItemGroup`s: 11.x for
-  net10+/netstandard2.0/net462, 10.x for net8/net9, older versions for net6/net7. Keep this pattern when updating
+  net10+/netstandard2.0/net462, 10.x for net8/net9, older versions for net6/net7. On net8/net9, `System.Text.Json` is
+  capped below 11 and `ModelContextProtocol` stays on 2.4.x (issue #157). Keep this pattern when updating
   packages.
 - Keep code compatible with every target: guard newer APIs with `#if NET6_0_OR_GREATER` (see existing
   `ArgumentNullException.ThrowIfNull` patterns).
