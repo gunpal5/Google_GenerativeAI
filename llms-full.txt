@@ -518,6 +518,22 @@ var model = new GenerativeModel(apiKey, GoogleAIModels.Gemini38Flash)
 
 ---
 
+## System.Text.Json version on .NET 8 and .NET 9
+
+On .NET 8 and .NET 9, use System.Text.Json **10.0.x**, which the SDK installs for you. System.Text.Json 11 has no build
+for these versions, and using it causes this error at runtime:
+
+```text
+System.MissingMethodException: Method not found: '... JsonObjectInfoValues`1.set_ObjectCreator(...)'
+```
+
+Since 4.3.0, NuGet reports the problem at restore:
+
+| Message | Cause | Fix |
+|---|---|---|
+| Warning `NU1608` | Your project references System.Text.Json 11 | Change it to 10.0.x, or move to .NET 10 or later |
+| Error `NU1107` | Another package needs System.Text.Json 11 | Use a version of that package that works with 10.0.x. Don't install 11 directly, even though NuGet suggests it |
+
 ## Exceptions
 
 All exception types are in the `GenerativeAI.Exceptions` namespace.
@@ -594,7 +610,7 @@ The SDK ships model ID constants in two static classes in the `GenerativeAI` nam
 
 You can always pass any model ID string yourself. The constants are a convenience and follow Google's
 [models](https://ai.google.dev/gemini-api/docs/models) and [deprecations](https://ai.google.dev/gemini-api/docs/deprecations)
-pages as of the v4.0.0 release.
+pages as of the v4.3.0 release.
 
 ```csharp
 var model = new GenerativeModel(apiKey, GoogleAIModels.Gemini38Flash);
@@ -620,6 +636,9 @@ The SDK uses it when you don't pass a model and the `GOOGLE_AI_MODEL` environmen
 
 | Constant | Model ID | Notes |
 |---|---|---|
+| `Gemini4Neon` | `models/gemini-4-neon` | Gemini 4 |
+| `Gemini4Helium` | `models/gemini-4-helium` | Gemini 4 |
+| `GeminiHelium` | `models/gemini-helium` | |
 | `Gemini4Hydrogen` | `models/gemini-4-hydrogen` | Gemini 4, GA |
 | `Gemini4Carbon` | `models/gemini-4-carbon` | Gemini 4, GA |
 | `Gemini4Argon` | `models/gemini-4-argon` | Gemini 4, GA |
@@ -651,11 +670,18 @@ The SDK uses it when you don't pass a model and the `GOOGLE_AI_MODEL` environmen
 
 | Constant | Model ID | Notes |
 |---|---|---|
+| `GeminiLive1` | `models/gemini-live-1` | Works with [Live Interactions](https://github.com/gunpal5/Google_GenerativeAI/wiki/Interactions-API#live-interactions-experimental) |
+| `GeminiLiveDuplex1` | `models/gemini-live-duplex-1` | Doesn't accept text input in Live Interactions |
+| `Gemini4Live` | `models/gemini-4-live` | Live API, supports thinking |
+| `Gemini4LiveTranslate` | `models/gemini-4-live-translate` | Real-time speech translation through the Live API |
+| `Genie4` | `models/genie-4` | Real-time audio and video generation through the Live API |
 | `Gemini38Live` | `models/gemini-3.8-live` | Live API, GA |
 | `Gemini38LiveExtendedThinking` | `models/gemini-3.8-live-extended-thinking` | Live API with extended thinking, GA |
 | `Gemini35LiveTranslatePreview` | `models/gemini-3.5-live-translate-preview` | Real-time speech translation |
 | `Gemini31FlashLivePreview` | `models/gemini-3.1-flash-live-preview` | Preview |
 | `Gemini25FlashNativeAudioPreview122025` | `models/gemini-2.5-flash-native-audio-preview-12-2025` | Shutdown scheduled March 31, 2027 |
+| `GeminiTranscribe1` | `models/gemini-transcribe-1` | Speech-to-text for pre-recorded audio |
+| `GeminiTranscribeLive1` | `models/gemini-transcribe-live-1` | Streaming speech-to-text |
 | `Gemini35Transcribe` | `models/gemini-3.5-transcribe` | Speech-to-text |
 | `Gemini35TranscribeLive` | `models/gemini-3.5-transcribe-live` | Streaming speech-to-text |
 | `Gemini38FlashTts` | `models/gemini-3.8-flash-tts` | Text-to-speech, GA |
@@ -668,6 +694,7 @@ See [Multimodal Live API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Mu
 
 | Constant | Model ID | Notes |
 |---|---|---|
+| `GeminiNanoBanana3` | `models/gemini-nano-banana-3` | Image generation and editing |
 | `GeminiNanoBanana21` | `models/gemini-nano-banana-2.1` | GA; default for `GenerativeAIImageGenerator` |
 | `Gemini31FlashImage` | `models/gemini-3.1-flash-image` | GA |
 | `Gemini31FlashLiteImage` | `models/gemini-3.1-flash-lite-image` | GA |
@@ -692,10 +719,10 @@ See [Video Generation](https://github.com/gunpal5/Google_GenerativeAI/wiki/Video
 
 | Constant | Model ID | Notes |
 |---|---|---|
+| `Music.Lyria4` | `models/lyria-4` | Full-length songs |
 | `Music.Lyria35` | `models/lyria-3.5` | Stable |
 | `Music.Lyria3ProPreview` | `models/lyria-3-pro-preview` | Preview |
 | `Music.Lyria3ClipPreview` | `models/lyria-3-clip-preview` | Short clips |
-| `Music.LyriaRealtimeExp` | `models/lyria-realtime-exp` | Streaming music; default for `LiveMusicClient` |
 
 ### Embeddings
 
@@ -716,6 +743,7 @@ See [Embeddings](https://github.com/gunpal5/Google_GenerativeAI/wiki/Embeddings)
 | `Agents.DeepResearchPreview042026` | `deep-research-preview-04-2026` | Deep Research agent (Interactions API) |
 | `Agents.DeepResearchMaxPreview042026` | `deep-research-max-preview-04-2026` | Deep Research Max agent |
 | `Agents.AntigravityPreview092026` | `antigravity-preview-09-2026` | Antigravity agent |
+| `GeminiDecision2` | `models/gemini-decision-2` | Used by the Decisions API |
 | `GeminiDecision1` | `models/gemini-decision-1` | Used by the Decisions API |
 | `GeminiRoboticsEr2Preview` | `models/gemini-robotics-er-2-preview` | Robotics-ER 2 |
 | `GeminiRoboticsEr2StreamingPreview` | `models/gemini-robotics-er-2-streaming-preview` | Robotics-ER 2, streaming |
@@ -808,6 +836,12 @@ CS0618. The replacement is in the warning message.
 | `Aqa` | No longer in Google's docs | See [Legacy Semantic Retrieval (AQA)](https://github.com/gunpal5/Google_GenerativeAI/wiki/Legacy-Semantic-Retrieval-(AQA)) |
 | `VertexAIModels.Gemini.Gemini36Flash` | Retires on Vertex AI Nov 19, 2026 | `VertexAIModels.Gemini.Gemini38Flash` |
 | `VertexAIModels.Gemini.Gemini25Flash`, `Gemini25Pro`, `Gemini25FlashLite` | Listed by Google as retired on Vertex AI since Oct 20, 2026 | `Gemini38Flash`, `Gemini35Flash` or `Gemini35FlashLite` |
+
+### Deprecated and no longer served
+
+| Constant | Status | Use instead |
+|---|---|---|
+| `Music.LyriaRealtimeExp` | Google ended live music generation; `[Obsolete]` since 4.3.0 | `Music.Lyria4` or `Music.Lyria35` |
 
 ### Removed in 4.0.1
 
@@ -1112,6 +1146,9 @@ updated dependencies. Upgrading from 3.x? Read the [Migration Guide v4](https://
 
 Previous release: 3.6.9.
 
+For 4.1.0 and later, see the
+[GitHub releases](https://github.com/gunpal5/Google_GenerativeAI/releases).
+
 ---
 
 ## Highlights
@@ -1266,6 +1303,27 @@ See the [Migration Guide v4](https://github.com/gunpal5/Google_GenerativeAI/wiki
 - Microsoft.Extensions.* and System.Text.Json: 10.0.15 on net8.0/net9.0; 11.0.0 on net10.0+, netstandard2.0 and net462.
 - Microsoft.Extensions.AI.Abstractions: 10.11.0 on net8.0/net9.0; 11.0.0 elsewhere.
 - ModelContextProtocol 2.4.0, CSharpToJsonSchema 3.10.6, Websocket.Client 5.5.1, Google.Apis.Auth 1.78.0.
+
+---
+
+## Update: 4.0.1
+
+4.0.1 keeps the model catalogue in line with Google's model lifecycle.
+
+> **Breaking for code that uses retired models:** constants for models that Google has shut down were removed. See
+> [Supported Models: Removed in 4.0.1](https://github.com/gunpal5/Google_GenerativeAI/wiki/Supported-Models#removed-in-401) for the replacement for each one.
+
+- **Removed constants for shut-down models:**
+  - **Gemini API:** Gemini 2.0, older 2.5 preview and experimental models, Gemma 3 and 3n, `text-embedding-004` and `embedding-001`, Imagen, and Veo.
+  - **Vertex AI:** Gemini 2.0, older 2.5 previews, the `textembedding-gecko` models, `code-gecko`, Imagen, and Veo 2.0 and 3.0.
+- **New model constants:**
+  - `Gemini37Flash` and `Gemini35Flash` on both platforms.
+  - On Vertex AI: `Gemini38FlashCyber`, `Gemini38FlashLiteTts`, `Gemini31FlashImage`, `Gemini31FlashLiteImage`, `Gemini25FlashImage`, `Video.GeminiOmni12Flash`, `Video.Veo31Generate001` and `Video.Veo31FastGenerate001`.
+- **Video:** `VideoGenerationModel` defaults to Veo 3.1 (`veo-3.1-generate-001`).
+- **Live API:** `MultiModalLiveClient` requests audio responses by default, which current Live models require.
+- **Deprecations:**
+  - `ImagenModel`, `GenAI.CreateImageModel`, `GenerativeAIImagenGenerator`, `ImageTextModel` and `VertexAI.CreateImageTextModel` are `[Obsolete]`, because Google has retired those models. See [Image Generation](https://github.com/gunpal5/Google_GenerativeAI/wiki/Image-Generation).
+  - The Vertex AI `Gemini36Flash` and Gemini 2.5 constants are `[Obsolete]` as they reach retirement.
 
 
 ---
@@ -3038,8 +3096,10 @@ Useful properties of `Interaction`: `Id`, `Status`, `Steps`, `Usage` (`Interacti
 Request rules (checked by the client before sending; an `ArgumentException` is thrown otherwise):
 
 - Set exactly one of `Model` or `Agent`.
-- `GenerationConfig` and `CachedContent` cannot be used with `Agent`.
+- `GenerationConfig`, `CachedContent`, `CacheControl` and `InputMode` cannot be used with `Agent`.
 - `AgentConfig` cannot be used with `Model`.
+
+To turn off prefix caching for one turn, set `CacheControl = new InteractionCacheControl { Mode = InteractionCacheControlModes.Off }`.
 
 ### Multi-turn conversations
 
@@ -3115,6 +3175,100 @@ await foreach (var e in client.ResumeStreamAsync(interactionId, lastEventId: las
     // ...
 }
 ```
+
+## Live Interactions (experimental)
+
+`ConnectAsync` runs an interaction over a WebSocket, so you can stream audio, video and text in and receive output as
+it is produced. It works on the Gemini API only (`NotSupportedException` on Vertex AI) and may change in future
+versions.
+
+```csharp
+await using var connection = await client.ConnectAsync(new CreateInteractionEvent
+{
+    Model = "gemini-live-1",
+    Store = false,   // required by gemini-live-1
+    SystemInstruction = "You are a friendly assistant.",
+    GenerationConfig = new InteractionGenerationConfig
+    {
+        AudioConfig = new InteractionAudioConfig { VadMode = InteractionVadModes.Auto }
+    }
+});
+
+// Send 16 kHz PCM audio (the default input format) as it is recorded.
+await connection.SendAsync(InteractionInputAudioAppendEvent.FromBytes(pcmBytes));
+await connection.SendAsync(new InteractionInputAudioStopEvent());
+
+await foreach (var item in connection.ReceiveAsync())
+{
+    switch (item)
+    {
+        case InteractionOutputAudioAppendEvent audio:
+            Play(audio.GetDataBytes());
+            break;
+        case InteractionTranscriptDeltaEvent transcript:
+            Console.Write(transcript.Text);
+            break;
+        case InteractionOutputInterruptedEvent:
+            StopPlayback();
+            break;
+        case InteractionFunctionCallEvent call:
+            await connection.SendAsync(new InteractionFunctionResultEvent
+            {
+                CallId = call.CallId,
+                Name = call.Name,
+                Result = new JsonObject { ["temperature"] = 21 }   // using System.Text.Json.Nodes;
+            });
+            break;
+        case InteractionReconnectionRequiredEvent:
+            // The server will close the connection soon. See "Reconnecting" below.
+            break;
+    }
+}
+```
+
+**Models.** Not every Live API model works here. `gemini-live-1` does, and needs `Store = false`.
+`gemini-live-duplex-1` rejects text input. `gemini-4-live` isn't supported; use it with the
+[Multimodal Live API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Multimodal-Live-API). The server reports a wrong combination as an `InteractionErrorEvent`, so
+handle that event too.
+
+`ConnectAsync(id)` connects to an existing interaction instead. `SendAsync` also takes plain text or several events
+at once.
+
+**Events you can send**
+
+| Event | Purpose |
+|---|---|
+| `InteractionInputAudioAppendEvent`, `InteractionInputAudioStopEvent` | Stream audio |
+| `InteractionInputAudioActivityStartEvent`, `InteractionInputAudioActivityEndEvent` | Mark speech yourself, with `VadMode = InteractionVadModes.Manual` |
+| `InteractionInputVideoAppendEvent` | Send video frames, for example `FromBytes(jpegBytes, "image/jpeg")` |
+| `InteractionInputEvent` | Send content; `Mode` takes a value from `InteractionInputDeliveryModes` |
+| `InteractionFunctionResultEvent` | Return a function result |
+| `InteractionConfigUpdateEvent` | Change the system instruction or tools |
+
+**Events you can receive** (besides the [streaming](#streaming) events)
+
+| Event | Meaning |
+|---|---|
+| `InteractionOutputAudioStartEvent`, `InteractionOutputAudioAppendEvent`, `InteractionOutputAudioStopEvent` | Audio output |
+| `InteractionTranscriptStartEvent`, `InteractionTranscriptDeltaEvent`, `InteractionTranscriptStopEvent` | Transcripts; `Source` on the start event says whose speech it is |
+| `InteractionFunctionCallEvent` | The model calls a function |
+| `InteractionOutputInterruptedEvent` | The output was interrupted: stop playback |
+| `InteractionMediaStandbyEvent`, `InteractionMediaActiveEvent` | The interaction entered or left standby |
+| `InteractionReconnectionRequiredEvent` | The server will close the connection soon |
+
+**Audio settings.** `InteractionAudioConfig` also sets the input format (`InputStream`), speech sensitivity, padding
+and silence durations, and automatic standby (`StandbyConfig`, 5 to 60 seconds). `ProactivityConfig` on the generation
+config turns on proactive audio and video.
+
+**Ending.** `CompleteAsync` completes the interaction and `CancelAsync` cancels it. `DetachAsync`, or disposing the
+connection, disconnects without ending the interaction.
+
+**Reconnecting.** After `InteractionReconnectionRequiredEvent` the connection keeps working until the server closes it.
+`ReceiveAsync` then ends without an exception, and you can reconnect with `ConnectAsync(connection.Id)`. An
+interaction created with `Store = false` may not be available any more; start a new one in that case. Other
+unexpected closes throw `InteractionWebSocketException` with the WebSocket close code.
+
+**Client apps.** `client.AuthTokens` creates short-lived tokens, so an app can connect without your API key.
 
 ## Background mode
 
@@ -3219,6 +3373,7 @@ Also check `interaction.Status` (`Failed`, `Cancelled`, `Incomplete`, `BudgetExc
 - [Webhooks](https://github.com/gunpal5/Google_GenerativeAI/wiki/Webhooks): get notified when an interaction completes
 - [Agent APIs](https://github.com/gunpal5/Google_GenerativeAI/wiki/Agent-APIs): agents, environments, triggers and credentials used by agent interactions
 - [File Search](https://github.com/gunpal5/Google_GenerativeAI/wiki/File-Search): `InteractionFileSearchTool`
+- [Multimodal Live API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Multimodal-Live-API): the separate Live API and its `MultiModalLiveClient`
 - [Generate Content](https://github.com/gunpal5/Google_GenerativeAI/wiki/Generate-Content) and [Streaming](https://github.com/gunpal5/Google_GenerativeAI/wiki/Streaming): the classic `generateContent` API
 
 
@@ -3232,7 +3387,7 @@ The Live API is a low-latency, bidirectional WebSocket API for real-time voice a
 The SDK implements it in a separate package, **`Google_GenerativeAI.Live`**, with two clients:
 
 - `MultiModalLiveClient`: Live sessions with Gemini Live models (text, audio and video in; audio out).
-- `LiveMusicClient`: real-time music generation with Lyria RealTime ([Live Music](#live-music-lyria-realtime)).
+- `LiveMusicClient`: obsolete, because Google ended live music generation ([Live Music](#live-music-lyria-realtime)).
 
 Both are in the `GenerativeAI.Live` namespace.
 
@@ -3241,7 +3396,7 @@ Both are in the `GenerativeAI.Live` namespace.
 | `MultiModalLiveClient` | Yes | Yes (via `VertextPlatformAdapter`) |
 | `SendAudioStreamEndAsync` | Yes | No (Gemini API only) |
 | Ephemeral auth tokens (`AuthTokensClient`) | Yes | No (`NotSupportedException`) |
-| `LiveMusicClient` | Yes | No |
+| `LiveMusicClient` | No longer available | No |
 
 ## Prerequisites
 
@@ -3459,29 +3614,9 @@ Tokens expire on their own; there is no delete API. `LockAdditionalFields` can l
 
 ## Live Music (Lyria RealTime)
 
-`LiveMusicClient` streams generated music over the Gemini API Live Music endpoint (experimental, Gemini API only).
-Audio arrives as raw 16-bit PCM, 48 kHz stereo by default. You can change prompts and config while it plays.
-
-```csharp
-using var music = new LiveMusicClient(new GoogleAIPlatformAdapter(apiKey), GoogleAIModels.Music.LyriaRealtimeExp);
-
-music.AudioChunkReceived += (_, e) => Play(e.Data, e.SampleRate, e.Channels);
-music.FilteredPromptReceived += (_, e) => Console.WriteLine($"Prompt filtered: {e.Text} ({e.FilteredReason})");
-music.ErrorOccurred += (_, e) => Console.WriteLine(e.GetException().Message);
-
-await music.ConnectAsync();   // waits for setupComplete (TimeoutException after SetupTimeout, default 30 s)
-await music.SetWeightedPromptsAsync(new[] { new WeightedPrompt { Text = "calm piano", Weight = 1.0 } });
-await music.SetMusicGenerationConfigAsync(new LiveMusicGenerationConfig { Bpm = 90 });
-await music.PlayAsync();
-
-// Steer while playing, then stop.
-await music.SetWeightedPromptsAsync("upbeat jazz");
-await music.PauseAsync();
-await music.StopAsync();
-await music.DisconnectAsync();
-```
-
-`ResetContextAsync` resets the music context. There is also a `LiveMusicClient(string? apiKey, ...)` constructor.
+> **No longer available:** Google ended live music generation, so `LiveMusicClient` can't connect any more. Since
+> 4.3.0, `LiveMusicClient` and `GoogleAIModels.Music.LyriaRealtimeExp` are marked `[Obsolete]`. To generate music,
+> use `GoogleAIModels.Music.Lyria4` or `Music.Lyria35`.
 
 ## Error handling
 
@@ -3500,6 +3635,8 @@ await music.DisconnectAsync();
 - [Function Calling](https://github.com/gunpal5/Google_GenerativeAI/wiki/Function-Calling)
 - [Multimodal Features](https://github.com/gunpal5/Google_GenerativeAI/wiki/Multimodal-Features)
 - [Agent APIs](https://github.com/gunpal5/Google_GenerativeAI/wiki/Agent-APIs): custom voices
+- [Interactions API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Interactions-API#live-interactions-experimental): Live Interactions, audio and video over the
+  Interactions API
 
 
 ---
@@ -4303,7 +4440,7 @@ var credentials  = googleAi.CreateCredentialsClient();
 ## Decisions
 
 The Decisions API evaluates structured questions against a shared input with a decision model
-(`DecisionModels.GeminiDecision1`) and returns calibrated probabilities. Question types:
+(`DecisionModels.GeminiDecision2` or `GeminiDecision1`) and returns calibrated probabilities. Question types:
 
 - `NoulDecisionQuestion`: yes/no, with `NoulCriteria` (`TrueDescription`, `FalseDescription`). Answer: `NoulDecisionAnswer` (`Noul`, `Confidence`).
 - `ChoiceDecisionQuestion`: pick one of several options (`Criteria`: option → description). Answer: `ChoiceDecisionAnswer` (`Choice`, `Confidence`, `Probabilities`).
@@ -4391,6 +4528,12 @@ await foreach (var a in agents.ListAllAsync())
 
 await agents.DeleteAsync("research-helper");
 ```
+
+Two more options when you create an agent:
+
+- `Environment`: the environment to set up for the agent, as a definition or the ID of an existing environment to
+  copy. You can't change it later. The response returns its ID in `EnvironmentId`.
+- `Template`: create the agent from a template version, for example `video-agent@latest`.
 
 Use agents with the [Interactions API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Interactions-API) (`CreateInteractionRequest.Agent`).
 

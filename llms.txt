@@ -14,8 +14,12 @@ Key facts for code generation:
 - Get text with the `response.Text()` extension method. Errors are thrown as `GenerativeAI.Exceptions.ApiException`
   (`ErrorCode`, `ErrorStatus`, `ErrorMessage`).
 - Function calling needs `Google_GenerativeAI.Tools`; tools run automatically and results are sent with the `user` role.
+- On .NET 8 and .NET 9, keep System.Text.Json on 10.0.x; version 11 fails at runtime with `MissingMethodException`.
 - Live API (`Google_GenerativeAI.Live`): `MultiModalLiveClient`; Live models require `Modality.AUDIO` responses.
-  Message types use the official SDK names (`LiveClientMessage`, `LiveServerMessage`, ...).
+  Message types use the official SDK names (`LiveClientMessage`, `LiveServerMessage`, ...). `LiveMusicClient` is
+  `[Obsolete]` because Google ended live music; use `GoogleAIModels.Music.Lyria4`.
+- Live Interactions (experimental, Gemini API only): `InteractionsClient.ConnectAsync` streams audio, video and text
+  over a WebSocket.
 - `GenerativeAI.Types.Environment` exists, so write `System.Environment.GetEnvironmentVariable(...)` when
   `using GenerativeAI.Types;` is present.
 - Video generation (Veo) is Vertex AI only. Imagen is retired everywhere (its APIs are `[Obsolete]`); generate images
@@ -40,8 +44,8 @@ Key facts for code generation:
 
 ## Gemini APIs
 
-- [Interactions API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Interactions-API): `InteractionsClient`, background runs, continuation
-- [Multimodal Live API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Multimodal-Live-API): real-time audio/video, ephemeral tokens, Live Music
+- [Interactions API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Interactions-API): `InteractionsClient`, background runs, continuation, Live Interactions over WebSocket
+- [Multimodal Live API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Multimodal-Live-API): real-time audio/video, ephemeral tokens
 - [File Search](https://github.com/gunpal5/Google_GenerativeAI/wiki/File-Search): managed RAG stores
 - [Batch API](https://github.com/gunpal5/Google_GenerativeAI/wiki/Batch-API): `BatchClient` for Gemini API and Vertex AI
 - [Model Tuning](https://github.com/gunpal5/Google_GenerativeAI/wiki/Model-Tuning): `TuningClient`
@@ -63,7 +67,7 @@ Key facts for code generation:
 ## Optional
 
 - [Migration Guide v4](https://github.com/gunpal5/Google_GenerativeAI/wiki/Migration-Guide-v4): breaking changes from 3.x
-- [Release Notes v4](https://github.com/gunpal5/Google_GenerativeAI/wiki/Release-Notes-v4)
+- [Release Notes v4](https://github.com/gunpal5/Google_GenerativeAI/wiki/Release-Notes-v4): 4.0.x; later versions are in [GitHub releases](https://github.com/gunpal5/Google_GenerativeAI/releases)
 - [NativeAOT & Trimming](https://github.com/gunpal5/Google_GenerativeAI/wiki/NativeAOT-and-Trimming-Guidelines)
 - [Legacy Semantic Retrieval (AQA)](https://github.com/gunpal5/Google_GenerativeAI/wiki/Legacy-Semantic-Retrieval-(AQA))
 - [Samples](https://github.com/gunpal5/Google_GenerativeAI/tree/main/samples)

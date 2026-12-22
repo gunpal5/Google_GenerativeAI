@@ -19,7 +19,7 @@ using an API you have not seen in this file.
 | Service account / OAuth / ADC | `Google_GenerativeAI.Auth` | `GenerativeAI.Authenticators` |
 | Microsoft.Extensions.AI | `Google_GenerativeAI.Microsoft` | `GenerativeAI.Microsoft` |
 | ASP.NET Core DI | `Google_GenerativeAI.Web` | `GenerativeAI.Web` |
-| Live API, Live Music | `Google_GenerativeAI.Live` | `GenerativeAI.Live` |
+| Live API | `Google_GenerativeAI.Live` | `GenerativeAI.Live` |
 
 ## Core patterns
 
