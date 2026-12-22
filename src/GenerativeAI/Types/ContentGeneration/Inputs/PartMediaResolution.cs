@@ -71,7 +71,13 @@ public enum MediaProcessing
     /// <summary>
     /// The model can actively inspect the media (for example zooming or seeking) while reasoning.
     /// </summary>
-    AGENTIC
+    AGENTIC,
+
+    /// <summary>
+    /// The model chooses how to process the media in this part automatically. This applies only to video parts; other
+    /// parts ignore it.
+    /// </summary>
+    AUTO
 }
 
 /// <summary>
