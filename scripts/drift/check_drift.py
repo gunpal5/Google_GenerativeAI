@@ -96,7 +96,9 @@ def check_models(update: bool) -> tuple[bool, str]:
                         if mid not in constant_ids and not any(fnmatch.fnmatch(mid, p) for p in ignore))
     gone_active = sorted((name, mid) for name, mid, obs in constants
                          if not obs and mid not in live_ids and re.match(r"^(gemini|gemma|imagen|veo|lyria)", mid))
-    gone_obsolete = sorted((name, mid) for name, mid, obs in constants if obs and mid not in live_ids)
+    # Retired models may keep their [Obsolete] constant for compatibility; those listed in the ignore file are not drift.
+    gone_obsolete = sorted((name, mid) for name, mid, obs in constants
+                           if obs and mid not in live_ids and not any(fnmatch.fnmatch(mid, p) for p in ignore))
 
     if update and new_models:
         with MODELS_IGNORE.open("a", encoding="utf-8") as f:
@@ -113,7 +115,8 @@ def check_models(update: bool) -> tuple[bool, str]:
                      "replacement, or remove them if Google has shut the model down.\n")
         lines += [f"- `GoogleAIModels.{name}` (`{mid}`)" for name, mid in gone_active]
     if gone_obsolete:
-        lines.append("\n### Obsolete constants that can now be removed\n\nThe model is no longer served.\n")
+        lines.append("\n### Obsolete constants that can now be removed\n\nThe model is no longer served. To keep a "
+                     "constant for compatibility, add its ID to `.github/drift/models-ignore.txt`.\n")
         lines += [f"- `GoogleAIModels.{name}` (`{mid}`)" for name, mid in gone_obsolete]
     drift = bool(new_models or gone_active or gone_obsolete)
     if not drift:

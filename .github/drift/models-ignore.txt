@@ -1,4 +1,5 @@
-# Gemini API model IDs that intentionally have no constant in GoogleAIModels.
+# Gemini API model IDs that intentionally have no constant in GoogleAIModels, and retired models whose [Obsolete]
+# constant is kept for compatibility.
 # One ID or glob pattern per line; "#" starts a comment. Used by scripts/drift/check_drift.py (models check).
 
 # Previews of models that have a GA constant
@@ -11,3 +12,6 @@ nano-banana-pro-preview             # GA: Gemini3ProImage
 # Agents used through the Interactions API (InteractionModels / agent names), not generateContent
 antigravity-preview-*
 deep-research-*
+
+# Retired models whose [Obsolete] constant is kept until the next major version
+lyria-realtime-exp                  # Music.LyriaRealtimeExp, the default model of the obsolete LiveMusicClient

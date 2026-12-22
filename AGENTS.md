@@ -97,7 +97,7 @@ keeps one open issue (label `api-drift`) per kind of drift:
 
 After handling a drift, refresh its baseline and commit `.github/drift/`:
 `python scripts/drift/check_drift.py <models|api|python-genai|dto> --update`. Model IDs that intentionally have no
-constant go in `.github/drift/models-ignore.txt`. To see every known DTO gap (not just new ones), read
+constant, and retired models whose `[Obsolete]` constant is kept, go in `.github/drift/models-ignore.txt`. To see every known DTO gap (not just new ones), read
 `.github/drift/dto-baseline.json`.
 
 The weekly **DTO update** workflow (`.github/workflows/dto-update.yml`) closes DTO gaps automatically. It runs
