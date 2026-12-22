@@ -37,6 +37,23 @@ public sealed class Agent
     public InteractionEnvironmentReference? BaseEnvironment { get; set; }
 
     /// <summary>
+    /// Input only. The environment to provision when the agent is created: a definition, or the ID of an existing
+    /// environment to copy. Not returned (see <see cref="EnvironmentId"/>) and cannot be changed later.
+    /// </summary>
+    [JsonPropertyName("environment")]
+    public InteractionEnvironmentReference? Environment { get; set; }
+
+    /// <summary>
+    /// Output only. The ID of the environment provisioned for this agent, in which its interactions run.
+    /// </summary>
+    [JsonPropertyName("environment_id")]
+    public string? EnvironmentId { get; set; }
+
+    /// <summary>The template version the agent is created from (e.g. <c>video-agent@v1</c>, <c>video-agent@latest</c>).</summary>
+    [JsonPropertyName("template")]
+    public string? Template { get; set; }
+
+    /// <summary>
     /// The tools of the agent (code execution, function, Google Search, MCP server, URL context). Unknown tool types
     /// are read as <see cref="UnknownInteractionTool"/>.
     /// </summary>

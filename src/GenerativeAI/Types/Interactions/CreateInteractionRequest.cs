@@ -40,6 +40,19 @@ public sealed class CreateInteractionRequest
     public InteractionGenerationConfig? GenerationConfig { get; set; }
 
     /// <summary>
+    /// How the input is delivered (see <see cref="InteractionInputModes"/>). Only valid with <see cref="Model"/>.
+    /// </summary>
+    [JsonPropertyName("input_mode")]
+    public string? InputMode { get; set; }
+
+    /// <summary>
+    /// Input only. Prefix caching controls for this turn; when omitted, the project or platform default applies. Not
+    /// inherited through <see cref="PreviousInteractionId"/>. Only valid with <see cref="Model"/>.
+    /// </summary>
+    [JsonPropertyName("cache_control")]
+    public InteractionCacheControl? CacheControl { get; set; }
+
+    /// <summary>
     /// The requested output format(s): structured text, image, audio and/or video. A single entry is sent as an
     /// object, several as an array.
     /// </summary>

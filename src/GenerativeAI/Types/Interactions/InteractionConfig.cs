@@ -61,6 +61,14 @@ public sealed class InteractionGenerationConfig
     /// <summary>Deprecated in the API in favour of <see cref="InteractionImageResponseFormat"/>. Image generation configuration.</summary>
     [JsonPropertyName("image_config")]
     public InteractionImageConfig? ImageConfig { get; set; }
+
+    /// <summary>Audio processing (voice activity detection, input streams, standby).</summary>
+    [JsonPropertyName("audio_config")]
+    public InteractionAudioConfig? AudioConfig { get; set; }
+
+    /// <summary>Model proactivity in live interactions.</summary>
+    [JsonPropertyName("proactivity_config")]
+    public InteractionProactivityConfig? ProactivityConfig { get; set; }
 }
 
 /// <summary>

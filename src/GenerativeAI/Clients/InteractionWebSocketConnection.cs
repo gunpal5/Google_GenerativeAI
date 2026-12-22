@@ -16,9 +16,10 @@ namespace GenerativeAI.Clients;
 /// <para>Open one with <see cref="InteractionsClient.ConnectAsync(string, InteractionConnectOptions?, CancellationToken)"/>.
 /// Send input with <see cref="SendAsync(string, CancellationToken)"/> and its overloads, and read server events with
 /// <see cref="ReceiveAsync"/>.</para>
-/// <para>Terminal server events (<c>interaction.completed</c>, <c>interaction.cancelled</c>,
-/// <c>reconnection_required</c>), <see cref="CancelAsync"/> and fatal transport or protocol errors close the local
-/// WebSocket. <see cref="DetachAsync"/> (and <see cref="DisposeAsync"/>) on an active connection sends
+/// <para>Terminal server events (<c>interaction.completed</c>, <c>interaction.cancelled</c>), a normal close by the
+/// server after <c>interaction.requires_reconnection</c>, <see cref="CancelAsync"/> and fatal transport or protocol
+/// errors close the local WebSocket. After an <see cref="InteractionReconnectionRequiredEvent"/>, connect to the same
+/// interaction again to continue. <see cref="DetachAsync"/> (and <see cref="DisposeAsync"/>) on an active connection sends
 /// <c>interaction.disconnect</c> and closes the WebSocket without ending the server-side interaction, which can be
 /// resumed with another connect. To end the interaction, call <see cref="CompleteAsync"/> and read events until
 /// <c>interaction.completed</c>, or call <see cref="CancelAsync"/>.</para>
@@ -39,6 +40,7 @@ public sealed class InteractionWebSocketConnection : IAsyncDisposable, IDisposab
     private volatile bool _terminal;
     private volatile bool _detached;
     private volatile bool _connectionError;
+    private volatile bool _reconnectionRequested;
     private int _socketClosed;
     private int _receiving;
     private int _disposed;
@@ -66,7 +68,10 @@ public sealed class InteractionWebSocketConnection : IAsyncDisposable, IDisposab
     /// </summary>
     public string? Id { get; private set; }
 
-    /// <summary>Whether the interaction reached a terminal state (completed, cancelled or reconnection required).</summary>
+    /// <summary>
+    /// Whether this connection is over: the interaction completed or was cancelled, or the server closed the connection
+    /// normally after asking the client to reconnect.
+    /// </summary>
     public bool IsTerminal => _terminal;
 
     /// <summary>Whether this connection was detached (or closed after a protocol error).</summary>
@@ -324,8 +329,15 @@ public sealed class InteractionWebSocketConnection : IAsyncDisposable, IDisposab
         }
         catch (Exception ex) when (IsTransportError(ex) && !cancellationToken.IsCancellationRequested)
         {
-            _connectionError = true;
             var code = GetCloseCode();
+            if (IsNormalReconnectionClose(code))
+            {
+                _terminal = true;
+                await EndSessionAsync().ConfigureAwait(false);
+                throw new InvalidOperationException("This live interaction is already terminal.");
+            }
+
+            _connectionError = true;
             await CloseSocketAsync(graceful: false).ConfigureAwait(false);
             throw ClosedError(code);
         }
@@ -370,8 +382,11 @@ public sealed class InteractionWebSocketConnection : IAsyncDisposable, IDisposab
 
             if (frame == null)
             {
-                _connectionError = true;
                 var code = GetCloseCode();
+                if (IsNormalReconnectionClose(code))
+                    _terminal = true;
+                else
+                    _connectionError = true;
                 await CloseSocketAsync(graceful: true).ConfigureAwait(false);
                 if (_terminal || _detached)
                     return false;
@@ -382,6 +397,8 @@ public sealed class InteractionWebSocketConnection : IAsyncDisposable, IDisposab
                 return false;
 
             var events = InteractionWebSocketProtocol.ParseServerFrame(frame, _options);
+            if (events.Any(e => e.EventType == InteractionEventTypes.InteractionRequiresReconnection))
+                _reconnectionRequested = true;
             lock (_pending)
             {
                 foreach (var item in events)
@@ -407,6 +424,10 @@ public sealed class InteractionWebSocketConnection : IAsyncDisposable, IDisposab
                 return message.ToArray();
         }
     }
+
+    /// <summary>Whether the server closed the connection normally after asking the client to reconnect.</summary>
+    private bool IsNormalReconnectionClose(int closeCode) =>
+        _reconnectionRequested && closeCode == (int)WebSocketCloseStatus.NormalClosure;
 
     private static bool IsTransportError(Exception ex) =>
         ex is WebSocketException or ObjectDisposedException or IOException or OperationCanceledException

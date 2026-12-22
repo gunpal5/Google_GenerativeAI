@@ -62,6 +62,9 @@ public static class InteractionModels
     /// <summary>Gemini Nano Banana 2.1. (<c>gemini-nano-banana-2.1</c>).</summary>
     public const string GeminiNanoBanana21 = "gemini-nano-banana-2.1";
 
+    /// <summary>Gemini Nano Banana 3. (<c>gemini-nano-banana-3</c>).</summary>
+    public const string GeminiNanoBanana3 = "gemini-nano-banana-3";
+
     /// <summary>Gemini 3.1 Flash TTS: Powerful, low-latency speech generation. Enjoy natural outputs, steerable prompts, and new expressive audio tags for precise narration control. (<c>gemini-3.1-flash-tts-preview</c>).</summary>
     public const string Gemini31FlashTtsPreview = "gemini-3.1-flash-tts-preview";
 
@@ -89,6 +92,9 @@ public static class InteractionModels
     /// <summary>Gemini 4 Neon - Frontier-level intelligence with fast end-to-end task completion across complex software engineering, analytical, and science workflows. (<c>gemini-4-neon</c>).</summary>
     public const string Gemini4Neon = "gemini-4-neon";
 
+    /// <summary>Gemini Helium - Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks. (<c>gemini-helium</c>).</summary>
+    public const string GeminiHelium = "gemini-helium";
+
     /// <summary>Gemini 3.8 Flash TTS - Flagship TTS model for Voice Design and dual-speaker screenplay control. Prompt custom vocal personas, direct line-by-line delivery, and add vocal bursts. (<c>gemini-3.8-flash-tts</c>).</summary>
     public const string Gemini38FlashTts = "gemini-3.8-flash-tts";
 
@@ -97,6 +103,9 @@ public static class InteractionModels
 
     /// <summary>Gemini 3.5 Transcribe - Low-latency speech-to-text model with utterance-based language detection, speaker diarization, word-level timestamps, and custom vocabulary biasing. (<c>gemini-3.5-transcribe</c>).</summary>
     public const string Gemini35Transcribe = "gemini-3.5-transcribe";
+
+    /// <summary>Gemini Transcribe 1 - Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart transcription. (<c>gemini-transcribe-1</c>).</summary>
+    public const string GeminiTranscribe1 = "gemini-transcribe-1";
 
     /// <summary>Our low-latency, music generation model optimized for high-fidelity audio clips and precise rhythmic control. (<c>lyria-3-clip-preview</c>).</summary>
     public const string Lyria3ClipPreview = "lyria-3-clip-preview";
@@ -110,8 +119,11 @@ public static class InteractionModels
     /// <summary>Gemini Robotics Embodied Reasoning 2 Preview (<c>gemini-robotics-er-2-preview</c>).</summary>
     public const string GeminiRoboticsEr2Preview = "gemini-robotics-er-2-preview";
 
-    /// <summary>Our flagship music generation model, optimized for full-length songs with complex structural coherence. (<c>lyria-3.5</c>).</summary>
+    /// <summary>Our previous-generation music generation model, optimized for full-length songs with complex structural coherence. (<c>lyria-3.5</c>).</summary>
     public const string Lyria35 = "lyria-3.5";
+
+    /// <summary>Our next-generation music generation model for full-length songs with instrumental audio references and multi-turn editing. (<c>lyria-4</c>).</summary>
+    public const string Lyria4 = "lyria-4";
 
     /// <summary>Gemini Omni 1.2 Flash - Our latest multimodal model for fast, conversational video generation, editing, and cinematic control. (<c>gemini-omni-1.2-flash</c>).</summary>
     public const string GeminiOmni12Flash = "gemini-omni-1.2-flash";

@@ -292,6 +292,18 @@ public sealed class InteractionUsage
     /// <summary>Grounding tool usage counts.</summary>
     [JsonPropertyName("grounding_tool_count")]
     public List<InteractionGroundingToolCount>? GroundingToolCount { get; set; }
+
+    /// <summary>Whole seconds of active audio-only live inference (cumulative).</summary>
+    [JsonPropertyName("total_audio_seconds")]
+    public int? TotalAudioSeconds { get; set; }
+
+    /// <summary>Whole seconds of active audio and video live inference (cumulative).</summary>
+    [JsonPropertyName("total_audio_video_seconds")]
+    public int? TotalAudioVideoSeconds { get; set; }
+
+    /// <summary>Whole seconds a live interaction spent in standby (cumulative).</summary>
+    [JsonPropertyName("total_standby_seconds")]
+    public int? TotalStandbySeconds { get; set; }
 }
 
 /// <summary>Token count for one modality.</summary>

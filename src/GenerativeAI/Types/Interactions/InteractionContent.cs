@@ -149,7 +149,7 @@ public sealed class InteractionVideoContent : InteractionMediaContent
     public string? Name { get; set; }
 
     /// <summary>
-    /// How the model processes this video: either the string <c>"static"</c> / <c>"agentic"</c> (see
+    /// How the model processes this video: either the string <c>"static"</c> / <c>"agentic"</c> / <c>"auto"</c> (see
     /// <see cref="InteractionMediaProcessingModes"/>) or an object such as
     /// <c>{"type":"static","fps":1,"start_offset":"0s","end_offset":"10s","content_layers":["frames"]}</c>; build the
     /// object with <see cref="InteractionStaticMediaProcessing.ToJsonNode"/>.
@@ -352,6 +352,36 @@ public sealed class InteractionWordInfo : InteractionAnnotation
     /// <summary>The transcribed word.</summary>
     [JsonPropertyName("text")]
     public string? Text { get; set; }
+
+    /// <summary>
+    /// The BCP-47 code of the language detected for this word (e.g. <c>en</c>), set in <c>verbatim</c> transcription mode.
+    /// </summary>
+    [JsonPropertyName("language_code")]
+    public string? LanguageCode { get; set; }
+}
+
+/// <summary>
+/// Links the finalized transcript of an utterance to its archived audio step (<c>audio_timing</c>).
+/// python-genai: <c>AudioTiming</c>.
+/// </summary>
+public sealed class InteractionAudioTiming : InteractionAnnotation
+{
+    /// <summary>Initializes a new instance of the <see cref="InteractionAudioTiming"/> class.</summary>
+    public InteractionAudioTiming() : base("audio_timing")
+    {
+    }
+
+    /// <summary>Start offset in time of the utterance relative to the start of the audio.</summary>
+    [JsonPropertyName("start_offset")]
+    public string? StartOffset { get; set; }
+
+    /// <summary>End offset in time of the utterance relative to the start of the audio.</summary>
+    [JsonPropertyName("end_offset")]
+    public string? EndOffset { get; set; }
+
+    /// <summary>0-based index into <see cref="Interaction.Steps"/> of the archived audio step.</summary>
+    [JsonPropertyName("step_index")]
+    public int? StepIndex { get; set; }
 }
 
 /// <summary>An annotation whose <c>type</c> this SDK does not know.</summary>

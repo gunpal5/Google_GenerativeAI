@@ -159,6 +159,7 @@ internal sealed class InteractionAnnotationConverter : InteractionUnionConverter
         "place_citation" => typeof(InteractionPlaceCitation),
         "speech_metadata" => typeof(InteractionSpeechAnnotation),
         "word_info" => typeof(InteractionWordInfo),
+        "audio_timing" => typeof(InteractionAudioTiming),
         _ => null
     };
 
@@ -300,6 +301,17 @@ internal sealed class InteractionSseEventConverter : InteractionUnionConverter<I
         InteractionEventTypes.Error => typeof(InteractionErrorEvent),
         InteractionEventTypes.InteractionConnected => typeof(InteractionConnectedEvent),
         InteractionEventTypes.InteractionCancelled => typeof(InteractionCancelledEvent),
+        InteractionEventTypes.InteractionRequiresReconnection => typeof(InteractionReconnectionRequiredEvent),
+        InteractionEventTypes.FunctionCall => typeof(InteractionFunctionCallEvent),
+        InteractionEventTypes.OutputAudioStart => typeof(InteractionOutputAudioStartEvent),
+        InteractionEventTypes.OutputAudioAppend => typeof(InteractionOutputAudioAppendEvent),
+        InteractionEventTypes.OutputAudioStop => typeof(InteractionOutputAudioStopEvent),
+        InteractionEventTypes.OutputInterrupted => typeof(InteractionOutputInterruptedEvent),
+        InteractionEventTypes.OutputTranscriptStart => typeof(InteractionTranscriptStartEvent),
+        InteractionEventTypes.OutputTranscriptDelta => typeof(InteractionTranscriptDeltaEvent),
+        InteractionEventTypes.OutputTranscriptStop => typeof(InteractionTranscriptStopEvent),
+        InteractionEventTypes.MediaActive => typeof(InteractionMediaActiveEvent),
+        InteractionEventTypes.MediaStandby => typeof(InteractionMediaStandbyEvent),
         _ => null
     };
 
@@ -588,6 +600,13 @@ internal sealed class InteractionClientEventConverter : InteractionUnionConverte
         InteractionClientEventTypes.Input => typeof(InteractionInputEvent),
         InteractionClientEventTypes.UserAction => typeof(InteractionUserActionInput),
         InteractionClientEventTypes.WorldSetup => typeof(InteractionWorldSetupEvent),
+        InteractionClientEventTypes.InteractionUpdate => typeof(InteractionConfigUpdateEvent),
+        InteractionClientEventTypes.FunctionResult => typeof(InteractionFunctionResultEvent),
+        InteractionClientEventTypes.InputAudioAppend => typeof(InteractionInputAudioAppendEvent),
+        InteractionClientEventTypes.InputAudioStop => typeof(InteractionInputAudioStopEvent),
+        InteractionClientEventTypes.InputAudioActivityStart => typeof(InteractionInputAudioActivityStartEvent),
+        InteractionClientEventTypes.InputAudioActivityEnd => typeof(InteractionInputAudioActivityEndEvent),
+        InteractionClientEventTypes.InputVideoAppend => typeof(InteractionInputVideoAppendEvent),
         _ => null
     };
 
@@ -686,6 +705,52 @@ internal sealed class InteractionDocumentProcessingConverter
     /// <inheritdoc />
     protected override InteractionDocumentStaticMediaProcessing? GetObject(InteractionDocumentProcessing value) =>
         value.Options;
+}
+
+/// <summary>
+/// Converter for <see cref="InteractionAudioInput"/>: a string, a stream object or an array of streams.
+/// </summary>
+internal sealed class InteractionAudioInputConverter : JsonConverter<InteractionAudioInput>
+{
+    /// <inheritdoc />
+    public override InteractionAudioInput? Read(ref Utf8JsonReader reader, Type typeToConvert,
+        JsonSerializerOptions options)
+    {
+        switch (reader.TokenType)
+        {
+            case JsonTokenType.Null:
+                return null;
+            case JsonTokenType.String:
+                return new InteractionAudioInput(reader.GetString()!);
+            case JsonTokenType.StartArray:
+                return new InteractionAudioInput(JsonSerializer.Deserialize(ref reader,
+                    InteractionJson.GetTypeInfo<List<InteractionAudioStreamConfig>>(options))!);
+            default:
+                return new InteractionAudioInput(JsonSerializer.Deserialize(ref reader,
+                    InteractionJson.GetTypeInfo<InteractionAudioStreamConfig>(options))!);
+        }
+    }
+
+    /// <inheritdoc />
+    public override void Write(Utf8JsonWriter writer, InteractionAudioInput value, JsonSerializerOptions options)
+    {
+#if NET6_0_OR_GREATER
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+#else
+        if (writer == null) throw new ArgumentNullException(nameof(writer));
+        if (value == null) throw new ArgumentNullException(nameof(value));
+#endif
+        if (value.Value != null)
+            writer.WriteStringValue(value.Value);
+        else if (value.Stream != null)
+            JsonSerializer.Serialize(writer, value.Stream, InteractionJson.GetTypeInfo<InteractionAudioStreamConfig>(options));
+        else if (value.Streams != null)
+            JsonSerializer.Serialize(writer, value.Streams.ToList(),
+                InteractionJson.GetTypeInfo<List<InteractionAudioStreamConfig>>(options));
+        else
+            writer.WriteNullValue();
+    }
 }
 
 /// <summary>Converter for <see cref="InteractionWorldPrompt"/>.</summary>

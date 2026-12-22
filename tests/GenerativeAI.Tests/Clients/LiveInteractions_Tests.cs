@@ -271,7 +271,7 @@ public class LiveInteractions_Tests
     [InlineData("interaction.completed", true)]
     [InlineData("interaction.canceled", true)]
     [InlineData("interaction.cancelled", true)]
-    [InlineData("reconnection_required", true)]
+    [InlineData("interaction.requires_reconnection", false)]
     [InlineData("step.stop", false)]
     [InlineData("error", false)]
     public void IsTerminalEventType_MatchesPython(string type, bool expected)
@@ -506,6 +506,78 @@ public class LiveInteractions_Tests
         events.Select(e => e.EventType).ShouldBe(new[] { "error", "interaction.completed" });
     }
 
+    // Reconnection (python-genai 3.11: interaction.requires_reconnection is not terminal by itself)
+
+    private const string ReconnectFrame = """{"event_type": "interaction.requires_reconnection"}""";
+
+    [Fact]
+    public async Task Connection_ReconnectionThenNormalClose_EndsCleanly()
+    {
+        var socket = new FakeWebSocket();
+        socket.EnqueueText(ReconnectFrame);
+        socket.EnqueueText("""{"event_type": "output.audio.stop", "stream_id": "out_0"}""");
+        socket.EnqueueClose(WebSocketCloseStatus.NormalClosure);
+        await using var connection = new InteractionWebSocketConnection(socket, "int_1");
+
+        var events = await ReadAllAsync(connection);
+
+        events.Select(e => e.EventType).ShouldBe(new[] { "interaction.requires_reconnection", "output.audio.stop" });
+        events[0].ShouldBeOfType<InteractionReconnectionRequiredEvent>();
+        connection.IsTerminal.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Connection_ReconnectionRequested_CanStillSendUntilClosed()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var socket = new FakeWebSocket();
+        socket.EnqueueText(ReconnectFrame);
+        await using var connection = new InteractionWebSocketConnection(socket, "int_1");
+
+        await foreach (var _ in connection.ReceiveAsync(ct))
+            break;
+
+        connection.IsTerminal.ShouldBeFalse();
+        await connection.SendAsync("still here", ct);
+        await connection.DetachAsync(ct);
+        socket.Sent.Count.ShouldBe(2);
+        socket.Sent[1].ShouldBe("""{"event_type":"interaction.disconnect"}""");
+    }
+
+    [Theory]
+    [InlineData(WebSocketCloseStatus.InternalServerError, true, 1011)]
+    [InlineData(WebSocketCloseStatus.NormalClosure, false, 1000)]
+    public async Task Connection_OtherClosesStillThrow(WebSocketCloseStatus status, bool reconnectionRequested, int code)
+    {
+        var socket = new FakeWebSocket();
+        if (reconnectionRequested)
+            socket.EnqueueText(ReconnectFrame);
+        socket.EnqueueClose(status);
+        await using var connection = new InteractionWebSocketConnection(socket, "int_1");
+
+        var ex = await Should.ThrowAsync<InteractionWebSocketException>(() => ReadAllAsync(connection));
+
+        ex.CloseCode.ShouldBe(code);
+        connection.IsTerminal.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Connection_SendAfterReconnectionClose_ThrowsTerminalError()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var socket = new FakeWebSocket();
+        socket.EnqueueText(ReconnectFrame);
+        await using var connection = new InteractionWebSocketConnection(socket, "int_1");
+        await foreach (var _ in connection.ReceiveAsync(ct))
+            break;
+        socket.ServerClosed(WebSocketCloseStatus.NormalClosure);
+
+        var ex = await Should.ThrowAsync<InvalidOperationException>(() => connection.SendAsync("late", ct));
+
+        ex.Message.ShouldContain("terminal");
+        connection.IsTerminal.ShouldBeTrue();
+    }
+
     /// <summary>An in-memory <see cref="WebSocket"/> fed with queued server frames.</summary>
     private sealed class FakeWebSocket : WebSocket
     {
@@ -530,6 +602,13 @@ public class LiveInteractions_Tests
         {
             _incoming.Enqueue((null, status, reason));
             _available.Release();
+        }
+
+        /// <summary>Simulates a close frame that arrived while nothing was reading.</summary>
+        public void ServerClosed(WebSocketCloseStatus status)
+        {
+            _closeStatus = status;
+            _state = WebSocketState.CloseReceived;
         }
 
         public Task WaitForReceiveAsync() => _receiving.Task;

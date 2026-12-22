@@ -40,15 +40,14 @@ public static class InteractionWebSocketProtocol
 
     /// <summary>
     /// Server event types after which a live interaction is terminal: the connection is closed and no more events
-    /// are read (<c>interaction.completed</c>, <c>interaction.canceled</c>, <c>interaction.cancelled</c>,
-    /// <c>reconnection_required</c>).
+    /// are read (<c>interaction.completed</c>, <c>interaction.canceled</c>, <c>interaction.cancelled</c>).
+    /// <c>interaction.requires_reconnection</c> is not terminal: the connection works until the server closes it.
     /// </summary>
     public static IReadOnlyCollection<string> TerminalEventTypes { get; } = new[]
     {
         InteractionEventTypes.InteractionCompleted,
         "interaction.canceled",
-        InteractionEventTypes.InteractionCancelled,
-        "reconnection_required"
+        InteractionEventTypes.InteractionCancelled
     };
 
     /// <summary>

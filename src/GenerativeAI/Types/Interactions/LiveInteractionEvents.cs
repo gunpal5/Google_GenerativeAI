@@ -145,6 +145,18 @@ public sealed class CreateInteractionEvent : InteractionClientEvent
     /// <summary>Tool declarations the model may call during the interaction.</summary>
     [JsonPropertyName("tools")]
     public List<InteractionTool>? Tools { get; set; }
+
+    /// <summary>Generation parameters.</summary>
+    [JsonPropertyName("generation_config")]
+    public InteractionGenerationConfig? GenerationConfig { get; set; }
+
+    /// <summary>The input of the interaction: a string, content blocks, or steps.</summary>
+    [JsonPropertyName("input")]
+    public InteractionInput? Input { get; set; }
+
+    /// <summary>How the input is delivered (see <see cref="InteractionInputModes"/>).</summary>
+    [JsonPropertyName("input_mode")]
+    public string? InputMode { get; set; }
 }
 
 /// <summary>
@@ -220,6 +232,10 @@ public sealed class InteractionInputEvent : InteractionClientEvent
     /// <summary>The content blocks making up the input (text, images, documents, ...).</summary>
     [JsonPropertyName("content")]
     public List<InteractionContent>? Content { get; set; }
+
+    /// <summary>How the input is delivered (see <see cref="InteractionInputDeliveryModes"/>).</summary>
+    [JsonPropertyName("mode")]
+    public string? Mode { get; set; }
 
     /// <summary>
     /// Creates an input event with a single text block.

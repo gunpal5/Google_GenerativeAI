@@ -188,6 +188,39 @@ public static class InteractionEventTypes
 
     /// <summary>Live interactions: the interaction was cancelled.</summary>
     public const string InteractionCancelled = "interaction.cancelled";
+
+    /// <summary>Live interactions: the client should reconnect (<see cref="InteractionReconnectionRequiredEvent"/>).</summary>
+    public const string InteractionRequiresReconnection = "interaction.requires_reconnection";
+
+    /// <summary>Live interactions: a client-side function call (<see cref="InteractionFunctionCallEvent"/>).</summary>
+    public const string FunctionCall = "function_call";
+
+    /// <summary>Live interactions: an output audio stream started (<see cref="InteractionOutputAudioStartEvent"/>).</summary>
+    public const string OutputAudioStart = "output.audio.start";
+
+    /// <summary>Live interactions: an output audio chunk (<see cref="InteractionOutputAudioAppendEvent"/>).</summary>
+    public const string OutputAudioAppend = "output.audio.append";
+
+    /// <summary>Live interactions: an output audio stream stopped (<see cref="InteractionOutputAudioStopEvent"/>).</summary>
+    public const string OutputAudioStop = "output.audio.stop";
+
+    /// <summary>Live interactions: the output was interrupted (<see cref="InteractionOutputInterruptedEvent"/>).</summary>
+    public const string OutputInterrupted = "output.interrupted";
+
+    /// <summary>Live interactions: a transcript started (<see cref="InteractionTranscriptStartEvent"/>).</summary>
+    public const string OutputTranscriptStart = "output.transcript.start";
+
+    /// <summary>Live interactions: incremental transcript text (<see cref="InteractionTranscriptDeltaEvent"/>).</summary>
+    public const string OutputTranscriptDelta = "output.transcript.delta";
+
+    /// <summary>Live interactions: a transcript ended (<see cref="InteractionTranscriptStopEvent"/>).</summary>
+    public const string OutputTranscriptStop = "output.transcript.stop";
+
+    /// <summary>Live interactions: inference resumed from standby (<see cref="InteractionMediaActiveEvent"/>).</summary>
+    public const string MediaActive = "media.active";
+
+    /// <summary>Live interactions: the session entered standby (<see cref="InteractionMediaStandbyEvent"/>).</summary>
+    public const string MediaStandby = "media.standby";
 }
 
 /// <summary>
@@ -219,6 +252,27 @@ public static class InteractionClientEventTypes
 
     /// <summary>World setup for world-simulation models (<see cref="InteractionWorldSetupEvent"/>).</summary>
     public const string WorldSetup = "world_setup";
+
+    /// <summary>Updates the configuration (<see cref="InteractionConfigUpdateEvent"/>).</summary>
+    public const string InteractionUpdate = "interaction.update";
+
+    /// <summary>The result of a function call (<see cref="InteractionFunctionResultEvent"/>).</summary>
+    public const string FunctionResult = "function_result";
+
+    /// <summary>An input audio chunk (<see cref="InteractionInputAudioAppendEvent"/>).</summary>
+    public const string InputAudioAppend = "input.audio.append";
+
+    /// <summary>The microphone was paused or muted (<see cref="InteractionInputAudioStopEvent"/>).</summary>
+    public const string InputAudioStop = "input.audio.stop";
+
+    /// <summary>User speech started, in manual VAD mode (<see cref="InteractionInputAudioActivityStartEvent"/>).</summary>
+    public const string InputAudioActivityStart = "input.audio.activity_start";
+
+    /// <summary>User speech ended, in manual VAD mode (<see cref="InteractionInputAudioActivityEndEvent"/>).</summary>
+    public const string InputAudioActivityEnd = "input.audio.activity_end";
+
+    /// <summary>An input video frame (<see cref="InteractionInputVideoAppendEvent"/>).</summary>
+    public const string InputVideoAppend = "input.video.append";
 }
 
 /// <summary>
@@ -471,6 +525,9 @@ public static class InteractionMediaProcessingModes
 
     /// <summary>Agentic processing of the media (video only).</summary>
     public const string Agentic = "agentic";
+
+    /// <summary>The server picks static or agentic processing from the duration of the media (video only).</summary>
+    public const string Auto = "auto";
 }
 
 /// <summary>

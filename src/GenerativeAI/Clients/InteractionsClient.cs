@@ -532,6 +532,10 @@ public class InteractionsClient : BaseClient
             throw new ArgumentException("'GenerationConfig' cannot be used with 'Agent'.", nameof(request));
         if (hasAgent && request.CachedContent != null)
             throw new ArgumentException("'CachedContent' cannot be used with 'Agent'.", nameof(request));
+        if (hasAgent && request.CacheControl != null)
+            throw new ArgumentException("'CacheControl' cannot be used with 'Agent'.", nameof(request));
+        if (hasAgent && request.InputMode != null)
+            throw new ArgumentException("'InputMode' cannot be used with 'Agent'.", nameof(request));
         if (hasModel && request.AgentConfig != null)
             throw new ArgumentException("'AgentConfig' cannot be used with 'Model'.", nameof(request));
     }
